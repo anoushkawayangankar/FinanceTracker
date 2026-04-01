@@ -32,16 +32,15 @@ export default function Budget() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
       <div className="page-header">
-        <h1>Budget</h1>
-        <p>Monthly spending limit and category breakdown</p>
+        <span className="hero-eyebrow">Budget tracking</span>
+        <h1>Set a monthly cap and see how close you are to the edge.</h1>
+        <p>Use one clear monthly target, then compare category pressure before overspending turns into a surprise.</p>
       </div>
 
-      {/* Monthly budget story — the hero */}
       <BudgetCard {...stats} />
 
-      {/* Budget input — set the limit */}
-      <div className="card" style={{ marginBottom: 'var(--section-gap)' }}>
-        <div style={{ fontSize: '0.72rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text2)', marginBottom: 14 }}>
+      <div className="card budget-settings-card" style={{ marginBottom: 'var(--section-gap)' }}>
+        <div className="section-label">
           Set Monthly Limit
         </div>
         <div className="budget-input-row">
@@ -61,22 +60,21 @@ export default function Budget() {
         </div>
       </div>
 
-      {/* Category breakdown — subordinate */}
       {categoryStats.length > 0 && (
-        <div className="card">
-          <div style={{ fontSize: '0.72rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text2)', marginBottom: 18 }}>
+        <div className="card category-breakdown-card">
+          <div className="section-label">
             Spending by Category — {format(new Date(), 'MMMM')}
           </div>
           {categoryStats.map(({ cat, spent }) => {
             const pct = stats.monthly > 0 ? Math.min((spent / stats.monthly) * 100, 100) : 0
             const barColor = pct >= 90 ? 'var(--red)' : pct >= 70 ? 'var(--yellow)' : 'var(--accent)'
             return (
-              <div key={cat} style={{ marginBottom: 16 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: '0.875rem', marginBottom: 6 }}>
-                  <span style={{ fontWeight: 500 }}>{CATEGORY_ICONS[cat]} {cat}</span>
-                  <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.82rem', color: 'var(--text2)', letterSpacing: '-0.02em' }}>
+              <div key={cat} className="category-row">
+                <div className="category-row-header">
+                  <span className="category-row-title">{CATEGORY_ICONS[cat]} {cat}</span>
+                  <span className="category-row-value">
                     {formatINR(spent)}
-                    <span style={{ color: 'var(--text3)', marginLeft: 6, fontSize: '0.75rem' }}>{pct.toFixed(0)}%</span>
+                    <span>{pct.toFixed(0)}%</span>
                   </span>
                 </div>
                 <div className="budget-bar-wrap" style={{ height: 5, margin: 0 }}>

@@ -21,12 +21,12 @@ export default function Analytics() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
-      <div className="page-header">
-        <h1>Analytics</h1>
-        <p>Financial patterns across all time</p>
+      <div className="page-header analytics-header">
+        <span className="hero-eyebrow">Behavior analytics</span>
+        <h1>Turn raw transactions into spending patterns and budget signals.</h1>
+        <p>Use category mix, monthly trend lines, and income-versus-expense comparisons to understand your financial behavior over time.</p>
       </div>
 
-      {/* Summary metrics */}
       <div className="kpi-grid" style={{ marginBottom: 'var(--section-gap)' }}>
         <div className="kpi-card kpi-income">
           <div className="kpi-label">Total Income</div>
@@ -42,9 +42,7 @@ export default function Analytics() {
         </div>
       </div>
 
-      {/* Charts — primary content on this page */}
       <div className="analytics-charts">
-        {/* Top row: trend + pie side by side */}
         <div className="analytics-charts-row">
           <div className="chart-card detailed">
             <h3>Monthly Trend</h3>
@@ -56,14 +54,12 @@ export default function Analytics() {
           </div>
         </div>
 
-        {/* Full-width bar chart */}
         <div className="chart-card detailed chart-card-full">
           <h3>Income vs Expenses — Monthly</h3>
           <IncomeExpenseBarChart transactions={transactions} mode="detailed" />
         </div>
       </div>
 
-      {/* Currency widget — visually reduced, below charts */}
       <div className="currency-widget-section">
         <h3>Currency Exchange Rates</h3>
         <p>1 INR = (live rates from exchangerate-api.com)</p>

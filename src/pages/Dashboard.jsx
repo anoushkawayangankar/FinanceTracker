@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { MdArrowOutward, MdTrendingUp, MdWallet, MdRepeat } from 'react-icons/md'
 import { useFinance } from '../context/FinanceContext'
 import { formatINR, CATEGORY_ICONS } from '../utils/currencyFormatter'
 import BudgetCard from '../components/BudgetCard'
@@ -32,16 +33,52 @@ export default function Dashboard() {
   }, [transactions])
 
   const recent = transactions.slice(0, 5)
+  const recurringCount = transactions.filter((t) => t.recurring).length
 
   return (
     <motion.div variants={container} initial="hidden" animate="show">
-      {/* Page header */}
-      <motion.div variants={item} className="page-header">
-        <h1>Dashboard</h1>
-        <p>{format(new Date(), 'MMMM yyyy')} — financial overview</p>
+      <motion.div variants={item} className="hero-panel hero-panel-dashboard">
+        <div className="hero-panel-copy">
+          <span className="hero-eyebrow">Monthly command center</span>
+          <h1>See where your money is moving before the month gets away from you.</h1>
+          <p>
+            Track income, spot spending spikes, and stay ahead of recurring bills across
+            cards, subscriptions, UPI, and cash.
+          </p>
+          <div className="hero-actions">
+            <Link to="/transactions/new" className="btn btn-primary">
+              Add Transaction
+            </Link>
+            <Link to="/analytics" className="btn btn-ghost">
+              Open Analytics <MdArrowOutward />
+            </Link>
+          </div>
+        </div>
+        <div className="hero-panel-aside">
+          <div className="hero-aside-card">
+            <span>Current Month</span>
+            <strong>{format(new Date(), 'MMMM yyyy')}</strong>
+          </div>
+          <div className="hero-aside-grid">
+            <div>
+              <MdWallet />
+              <span>{formatINR(stats.net)}</span>
+              <small>net balance</small>
+            </div>
+            <div>
+              <MdTrendingUp />
+              <span>{stats.topCat ? stats.topCat[0] : 'No leader'}</span>
+              <small>top spend category</small>
+            </div>
+            <div>
+              <MdRepeat />
+              <span>{recurringCount}</span>
+              <small>recurring entries</small>
+            </div>
+          </div>
+        </div>
       </motion.div>
 
-      {/* KPI summary — primary: understand financial state fast */}
       <motion.div variants={item}>
         <div className="kpi-grid">
           {[
@@ -63,12 +100,10 @@ export default function Dashboard() {
         </div>
       </motion.div>
 
-      {/* Budget summary — state of the month */}
       <motion.div variants={item} className="dashboard-section">
         <BudgetCard {...budget} />
       </motion.div>
 
-      {/* Recent transactions — before charts */}
       <motion.div variants={item} className="dashboard-section">
         <div className="recent-header">
           <h2>Recent Transactions</h2>
@@ -102,7 +137,6 @@ export default function Dashboard() {
         )}
       </motion.div>
 
-      {/* Supporting charts — context, not the hero */}
       <motion.div variants={item} className="dashboard-section">
         <div className="recent-header" style={{ marginBottom: 14 }}>
           <h2>Spending Overview</h2>

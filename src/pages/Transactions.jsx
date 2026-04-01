@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { MdArrowOutward, MdTune } from 'react-icons/md'
 import TransactionCard from '../components/TransactionCard'
 import SearchBar from '../components/SearchBar'
 import Filters from '../components/Filters'
@@ -20,10 +22,23 @@ export default function Transactions() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }}>
-      <div className="page-header-row">
+      <div className="page-header-row page-header-panel">
         <div className="page-header" style={{ marginBottom: 0 }}>
-          <h1>Transactions</h1>
-          <p>{transactions.length} transaction{transactions.length !== 1 ? 's' : ''}</p>
+          <span className="hero-eyebrow">Transaction explorer</span>
+          <h1>Search, filter, and review every money movement.</h1>
+          <p>
+            {transactions.length} result{transactions.length !== 1 ? 's' : ''} visible
+            {hasActiveFilters ? ' with active search or filters.' : ' across your full ledger.'}
+          </p>
+        </div>
+        <div className="page-header-actions">
+          <div className="header-stat-chip">
+            <MdTune />
+            <span>{hasActiveFilters ? 'Filters on' : 'All entries'}</span>
+          </div>
+          <Link to="/transactions/new" className="btn btn-primary">
+            Add Transaction <MdArrowOutward />
+          </Link>
         </div>
       </div>
 
